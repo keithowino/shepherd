@@ -135,4 +135,99 @@
 	html {
 		@apply font-sans;
 	}
+
+	/* Cloud rows slide by exactly one dash-pattern period (47 units),
+ * so the loop is seamless. Duration is set per row via --d. */
+	@keyframes cloud-drift {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-47px);
+		}
+	}
+
+	/* Star twinkle — gentle opacity pulse. Duration is set via
+	 * the --d custom property on each star, so they don't all
+	 * breathe in unison. */
+	@keyframes twinkle {
+		0%,
+		100% {
+			opacity: var(--twinkle-min, 0.35);
+		}
+		50% {
+			opacity: var(--twinkle-max, 1);
+		}
+	}
+
+	/* Glowing star — a soft pulse of scale + glow, longer than
+	 * the twinkle so the two rhythms feel distinct. */
+	@keyframes glow {
+		0%,
+		100% {
+			transform: scale(1);
+			box-shadow: 0 0 4px 1px
+				color-mix(in oklch, var(--primary) 40%, transparent);
+			opacity: 0.6;
+		}
+		50% {
+			transform: scale(1.4);
+			box-shadow: 0 0 14px 4px
+				color-mix(in oklch, var(--primary) 60%, transparent);
+			opacity: 1;
+		}
+	}
+
+	/* Shooting star — sweeps across a fixed diagonal, fades in
+	 * and out at the ends so it doesn't pop. The element itself
+	 * is rotated -18°; this keyframe translates along its own
+	 * axis. */
+	@keyframes shoot {
+		0% {
+			transform: rotate(-18deg) translateX(0);
+			opacity: 0;
+		}
+		8% {
+			opacity: 1;
+		}
+		55% {
+			opacity: 1;
+		}
+		65% {
+			opacity: 0;
+		}
+		100% {
+			transform: rotate(-18deg) translateX(60vw);
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		@keyframes cloud-drift {
+			from,
+			to {
+				transform: translateX(0);
+			}
+		}
+		@keyframes twinkle {
+			from,
+			to {
+				opacity: var(--twinkle-max, 0.85);
+			}
+		}
+		@keyframes glow {
+			from,
+			to {
+				opacity: 0.8;
+				box-shadow: 0 0 8px 2px
+					color-mix(in oklch, var(--primary) 45%, transparent);
+			}
+		}
+		@keyframes shoot {
+			from,
+			to {
+				opacity: 0;
+			}
+		}
+	}
 }

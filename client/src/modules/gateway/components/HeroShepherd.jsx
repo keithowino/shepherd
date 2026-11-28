@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Compass, Dices } from "lucide-react";
+import { ArrowRight, Dices } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+
+import { RingedPlanet, SpaceBackdrop } from "../components/index.js";
 
 /**
  * The hero frames the site as a guide to the flock, not a
@@ -15,14 +17,10 @@ export function HeroShepherd({ flock, vettedFlock, loading, onStray }) {
 
 	return (
 		<section className="relative isolate -mx-4 -mt-6 overflow-hidden px-4">
-			{/* Soft sunrise wash */}
-			<div
-				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--primary)_18%,transparent),transparent_60%)]"
-			/>
-			<Stars />
+			<SpaceBackdrop />
+			<RingedPlanet />
 
-			<div className="container mx-auto px-4 pt-10 pb-8 md:pt-16 md:pb-10">
+			<div className="container relative mx-auto px-4 pt-10 pb-8 md:pt-16 md:pb-10">
 				<p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
 					The shepherd&rsquo;s index
 				</p>
@@ -134,46 +132,5 @@ export function HeroShepherd({ flock, vettedFlock, loading, onStray }) {
 				)
 			)}
 		</section>
-	);
-}
-
-/**
-|--------------------------------------------------
-| decorative bits 
-|--------------------------------------------------
-*/
-function Stars() {
-	// Fixed positions so SSR/re-renders stay stable.
-	const stars = [
-		[8, 12, 2],
-		[18, 40, 1],
-		[27, 8, 1.5],
-		[41, 28, 1],
-		[55, 10, 2],
-		[63, 36, 1],
-		[72, 16, 1.5],
-		[83, 6, 1],
-		[90, 30, 2],
-		[95, 14, 1],
-		[12, 62, 1],
-		[48, 55, 1.5],
-	];
-	return (
-		<div aria-hidden className="pointer-events-none absolute inset-0">
-			{stars.map(([x, y, s], i) => (
-				<span
-					key={i}
-					className="absolute rounded-full bg-foreground/50 motion-safe:animate-pulse"
-					style={{
-						left: `${x}%`,
-						top: `${y}%`,
-						width: s * 2,
-						height: s * 2,
-						animationDelay: `${i * 260}ms`,
-						animationDuration: "3.2s",
-					}}
-				/>
-			))}
-		</div>
 	);
 }
